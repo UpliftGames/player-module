@@ -102,8 +102,12 @@ local function pull(options: PullOptions)
 	fs.removeDir(tmpDirectory)
 end
 
+-- written to `package.repository` in each package's wally.toml
+local REPOSITORY_URL = "https://github.com/UpliftGames/player-module"
+
 return {
 	pull = pull,
+	REPOSITORY_URL = REPOSITORY_URL,
 	getGuid = VersionHelper.getGuid,
 	getVersion = VersionHelper.getVersion,
 }

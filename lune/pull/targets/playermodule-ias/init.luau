@@ -64,6 +64,9 @@ local function main()
 			local scope = select(1, unpack(string.split(wally.package.name, "/")))
 			wally.package.version = table.concat(PullHelper.getVersion(), ".", 2)
 			wally.package.name = `{scope}/{PACKAGE_NAME}`
+			wally.package.description =
+				"Roblox's PlayerModule built on the Input Action System (StarterPlayer.PlayerModule)."
+			wally.package.repository = PullHelper.REPOSITORY_URL
 			fs.writeFile("wally.toml", serde.encode("toml", wally, false))
 		end,
 	})
