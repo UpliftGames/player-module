@@ -1,0 +1,11 @@
+[dependencies]
+
+[package]
+description = "Roblox's RbxCharacterSounds script (StarterPlayerScripts), packaged as a ModuleScript."
+exclude = ["**"]
+include = ["src", "src/**", "wally.toml", "wally.lock", "default.project.json"]
+name = "upliftgames/rbxcharactersounds"
+realm = "shared"
+registry = "https://github.com/UpliftGames/wally-index"
+repository = "https://github.com/UpliftGames/player-module"
+version = "751.0.7511587"
