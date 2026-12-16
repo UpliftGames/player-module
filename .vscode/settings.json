@@ -1,0 +1,14 @@
+{
+	"[lua]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "JohnnyMorganz.stylua"
+	},
+	"[luau]": {
+		"editor.formatOnSave": true,
+		"editor.defaultFormatter": "JohnnyMorganz.stylua"
+	},
+	"[json]": {
+		"editor.formatOnSave": false,
+	},
+	"stylua.targetReleaseVersion": "latest",
+}
