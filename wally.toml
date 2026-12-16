@@ -1,7 +1,11 @@
-[package]
-name = "upliftgames/playermodule"
-version = "750.0.7502041"
-registry = "https://github.com/UpliftGames/wally-index"
-realm = "shared"
-
 [dependencies]
+
+[package]
+description = "Roblox's legacy PlayerModule (StarterPlayerScripts), patched so the CameraModule returns its API."
+exclude = ["**"]
+include = ["src", "src/**", "wally.toml", "wally.lock", "default.project.json"]
+name = "upliftgames/playermodule"
+realm = "shared"
+registry = "https://github.com/UpliftGames/wally-index"
+repository = "https://github.com/UpliftGames/player-module"
+version = "751.0.7511587"

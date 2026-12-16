@@ -1,6 +1,6 @@
 {
-	"name": "playermodule",
-	"tree": {
-		"$path": "src"
-	}
+  "name": "PlayerModule",
+  "tree": {
+    "$path": "src"
+  }
 }
