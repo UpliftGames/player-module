@@ -81,11 +81,11 @@ Roblox ships `RbxCharacterSounds` as a `LocalScript`. This package ships it as a
 
 To keep the main branch free of automated changes, each package's source is committed to its own release branch:
 
-| Package | Branch | Tags | Release file |
+| Package | Branch | Tags and releases | Release file |
 | --- | --- | --- | --- |
-| `upliftgames/playermodule` | [`release`](https://github.com/UpliftGames/player-module/tree/release) | `0.751.0.7511587` | `PlayerModule.rbxm` |
-| `upliftgames/playermodule-ias` | [`release-ias`](https://github.com/UpliftGames/player-module/tree/release-ias) | `ias-0.751.0.7511587` | `PlayerModule-IAS.rbxm` |
-| `upliftgames/rbxcharactersounds` | [`release-character-sounds`](https://github.com/UpliftGames/player-module/tree/release-character-sounds) | `character-sounds-0.751.0.7511587` | `RbxCharacterSounds.rbxm` |
+| `upliftgames/playermodule` | [`release`](https://github.com/UpliftGames/player-module/tree/release) | `playermodule-legacy-v0.751.0.7511587` | `PlayerModule.rbxm` |
+| `upliftgames/playermodule-ias` | [`release-ias`](https://github.com/UpliftGames/player-module/tree/release-ias) | `playermodule-ias-v0.751.0.7511587` | `PlayerModule-IAS.rbxm` |
+| `upliftgames/rbxcharactersounds` | [`release-character-sounds`](https://github.com/UpliftGames/player-module/tree/release-character-sounds) | `character-sounds-v0.751.0.7511587` | `RbxCharacterSounds.rbxm` |
 
 Every [GitHub release](https://github.com/UpliftGames/player-module/releases) has the built `.rbxm` attached.
 
