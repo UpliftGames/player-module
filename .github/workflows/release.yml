@@ -142,5 +142,12 @@ jobs:
 
       - name: Wally publish
         if: steps.changes.outputs.changed == 'true'
-        run: wally publish --project-path release
+        # wally exits 0 even when publishing fails (e.g. 401 Unauthorized), so check its output too
+        run: |
+          set -o pipefail
+          wally publish --project-path release 2>&1 | tee wally-publish.log
+          if grep -q "^Error" wally-publish.log; then
+            echo "::error::wally publish failed"
+            exit 1
+          fi
         timeout-minutes: 5
