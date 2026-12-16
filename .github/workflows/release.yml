@@ -1,77 +1,92 @@
 name: Release
 
-on: 
+on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Release even if the PlayerModule hasn't changed"
+        type: boolean
+        default: false
   schedule:
-    - cron:  '0 */12 * * *'
-
-env:
-  OWNER: UpliftGames
-  REPO: pull-player-scripts
+    - cron: '0 */12 * * *'
 
 jobs:
-  windows:
-    runs-on: windows-latest
+  release:
+    runs-on: ubuntu-latest
 
     permissions:
       contents: write
 
     steps:
-      - uses: actions/checkout@v3
+      # The lune scripts and toolchain (rokit.toml) live on the branch this workflow runs from.
+      - name: Checkout tooling
+        uses: actions/checkout@v7
+
+      # Published packages live on the release branch. It's checked out separately so the
+      # tooling never ends up in a release commit or the published wally package.
+      - name: Checkout release branch
+        uses: actions/checkout@v7
         with:
           ref: release
+          path: release
 
-      - uses: ok-nick/setup-aftman@v0.3.0
+      - name: Setup rokit
+        uses: CompeyDev/setup-rokit@v0.2.1
 
-      - uses: robinraju/release-downloader@v1.7
-        id: download_release
-        with: 
-          repository: ${{ env.OWNER }}/${{ env.REPO }}
-          out-file-path: "tool"
-          fileName: "release.zip"
-          latest: true
-      
-      - name: Unzip release
-        run: 7z x tool/release.zip -otool
+      - name: Pull PlayerModule
+        run: lune run pull playermodule-legacy true
 
-      - name: Run CLI tool
-        shell: cmd
+      - name: Copy output into release branch
         run: |
-          python tool playermodule playermodule upliftgames --package
-          rmdir "tool" /s /q
+          rm -rf release/src
+          cp -r src release/src
+          cp wally.toml default.project.json release/
+
+      # Only release when the scripts themselves change, unless forced. VersionInfo.json changes
+      # with every Roblox version, even when the PlayerModule is identical, so it's ignored here.
+      - name: Check for changes
+        id: changes
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE" = "true" ]; then
+            echo "Release forced."
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif [ -n "$(git -C release status --porcelain -- src ':(exclude)src/VersionInfo.json')" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$(jq -r .version src/VersionInfo.json)" >> "$GITHUB_OUTPUT"
 
       - name: Build release.rbxm
-        run: rojo build --output release.rbxm
-      
-      - name: Verify Changed files
-        uses: tj-actions/verify-changed-files@v20.0.1
-        id: verify-changed-files
-        with:
-          files: src/PlayerModuleUnpatched
-      
+        if: steps.changes.outputs.changed == 'true'
+        run: rojo build release/default.project.json --output release.rbxm
+
       - name: Git Auto Commit
-        if: steps.verify-changed-files.outputs.files_changed == 'true'
-        uses: stefanzweifel/git-auto-commit-action@v4.16.0
+        if: steps.changes.outputs.changed == 'true'
+        uses: stefanzweifel/git-auto-commit-action@v7
         with:
-          commit_message: (${{ env.VERSION }})
-          tagging_message: ${{ env.VERSION }}
-          create_branch: true
+          repository: release
           branch: release
-      
+          commit_message: (${{ steps.changes.outputs.version }})
+          tag_name: ${{ steps.changes.outputs.version }}
+          tagging_message: ${{ steps.changes.outputs.version }}
+
       - name: Create release
-        if: steps.verify-changed-files.outputs.files_changed == 'true'
-        uses: softprops/action-gh-release@v0.1.15
+        if: steps.changes.outputs.changed == 'true'
+        uses: softprops/action-gh-release@v3
         with:
           files: release.rbxm
-          tag_name: ${{ env.VERSION }}
-      
+          tag_name: ${{ steps.changes.outputs.version }}
+          # if a forced run had nothing to commit, create the tag on the release branch (not main)
+          target_commitish: release
+
       - name: Wally login
-        if: steps.verify-changed-files.outputs.files_changed == 'true'
-        shell: pwsh
-        run: wally login --token ${{ secrets.WALLY_PUBLIC_PUBLISH_TOKEN }}
-          
+        if: steps.changes.outputs.changed == 'true'
+        run: wally login --token "${{ secrets.WALLY_PUBLIC_PUBLISH_TOKEN }}"
+
       - name: Wally publish
-        if: steps.verify-changed-files.outputs.files_changed == 'true'
-        run: wally publish
+        if: steps.changes.outputs.changed == 'true'
+        run: wally publish --project-path release
         timeout-minutes: 5
-        
