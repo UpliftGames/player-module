@@ -27,14 +27,12 @@ jobs:
           - name: legacy
             target: playermodule-legacy
             branch: release
-            tag-prefix: ""
             rbxm: PlayerModule.rbxm
 
           # upliftgames/playermodule-ias: StarterPlayer.PlayerModule
           - name: ias
             target: playermodule-ias
             branch: release-ias
-            tag-prefix: "ias-"
             rbxm: PlayerModule-IAS.rbxm
 
           # upliftgames/rbxcharactersounds: StarterPlayer.StarterPlayerScripts.RbxCharacterSounds
@@ -42,7 +40,6 @@ jobs:
           - name: character-sounds
             target: character-sounds
             branch: release-character-sounds
-            tag-prefix: "character-sounds-"
             rbxm: RbxCharacterSounds.rbxm
 
     env:
@@ -84,7 +81,7 @@ jobs:
         id: changes
         env:
           FORCE: ${{ inputs.force }}
-          TAG_PREFIX: ${{ matrix.tag-prefix }}
+          TARGET: ${{ matrix.target }}
         run: |
           if [ "$FORCE" = "true" ]; then
             echo "Release forced."
@@ -96,7 +93,8 @@ jobs:
           fi
           version="$(jq -r .version src/VersionInfo.json)"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "tag=${TAG_PREFIX}${version}" >> "$GITHUB_OUTPUT"
+          # tags and release names look like playermodule-legacy-v0.751.0.7511587
+          echo "tag=${TARGET}-v${version}" >> "$GITHUB_OUTPUT"
 
       - name: Build ${{ matrix.rbxm }}
         if: steps.changes.outputs.changed == 'true'
@@ -133,6 +131,7 @@ jobs:
         with:
           files: ${{ matrix.rbxm }}
           tag_name: ${{ steps.changes.outputs.tag }}
+          name: ${{ steps.changes.outputs.tag }}
           # the newest legacy release stays marked as "latest"
           make_latest: ${{ matrix.name == 'legacy' }}
 
