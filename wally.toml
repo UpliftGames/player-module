@@ -1,0 +1,11 @@
+[dependencies]
+
+[package]
+description = "Roblox's PlayerModule built on the Input Action System (StarterPlayer.PlayerModule)."
+exclude = ["**"]
+include = ["src", "src/**", "wally.toml", "wally.lock", "default.project.json"]
+name = "upliftgames/playermodule-ias"
+realm = "shared"
+registry = "https://github.com/UpliftGames/wally-index"
+repository = "https://github.com/UpliftGames/player-module"
+version = "751.0.7511587"

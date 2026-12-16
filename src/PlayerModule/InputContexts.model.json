@@ -1,0 +1,740 @@
+{
+  "children": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "CameraScriptableBinding",
+              "properties": {
+                "Type": "Scriptable"
+              }
+            }
+          ],
+          "className": "InputAction",
+          "name": "CameraAction",
+          "properties": {
+            "Type": "Direction3D"
+          }
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "ButtonL3"
+              }
+            }
+          ],
+          "className": "InputAction",
+          "name": "CameraGamepadResetAction",
+          "properties": {
+            "Enabled": false
+          }
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "ButtonR3"
+              }
+            }
+          ],
+          "className": "InputAction",
+          "name": "CameraGamepadZoomAction",
+          "properties": {
+            "Enabled": false
+          }
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "MouseBinding",
+              "properties": {
+                "KeyCode": "MouseRightButton"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding",
+              "properties": {
+                "KeyCode": "TouchPosition"
+              }
+            }
+          ],
+          "className": "InputAction",
+          "name": "CameraPanActiveAction",
+          "properties": {
+            "Enabled": false
+          }
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "Thumbstick2",
+                "ResponseCurve": 2,
+                "Vector2Scale": [
+                  4.189,
+                  -3.225
+                ]
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "Left": "Left",
+                "Right": "Right",
+                "Scale": 2
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "MouseBinding",
+              "properties": {
+                "KeyCode": "MouseDelta",
+                "Vector2Scale": [
+                  0.008727,
+                  0.00672
+                ]
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding",
+              "properties": {
+                "KeyCode": "TouchDelta",
+                "Vector2Scale": [
+                  0.01745,
+                  0.01152
+                ]
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TrackpadBinding",
+              "properties": {
+                "KeyCode": "TrackpadPan",
+                "Vector2Scale": [
+                  0.12217,
+                  0.09407
+                ]
+              }
+            }
+          ],
+          "className": "InputAction",
+          "name": "CameraRotationAction",
+          "properties": {
+            "Type": "Direction2D"
+          }
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "MouseBinding",
+              "properties": {
+                "KeyCode": "MouseRightButton"
+              }
+            }
+          ],
+          "className": "InputAction",
+          "name": "CameraToggleAction",
+          "properties": {
+            "Enabled": false
+          }
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "Down": "I",
+                "Scale": 6,
+                "Up": "O"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "MouseBinding",
+              "properties": {
+                "KeyCode": "MouseWheel",
+                "Scale": -1
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding",
+              "properties": {
+                "KeyCode": "TouchPinch",
+                "Scale": -0.04
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TrackpadBinding",
+              "properties": {
+                "KeyCode": "TrackpadPinch",
+                "Scale": -1
+              }
+            }
+          ],
+          "className": "InputAction",
+          "name": "CameraZoomAction",
+          "properties": {
+            "Type": "Direction1D"
+          }
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "KeyboardPrimaryBinding",
+              "properties": {
+                "KeyCode": "LeftShift"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardSecondaryBinding",
+              "properties": {
+                "KeyCode": "RightShift"
+              }
+            }
+          ],
+          "className": "InputAction",
+          "name": "MouseLockSwitchAction",
+          "properties": {
+            "Enabled": false
+          }
+        }
+      ],
+      "className": "InputContext",
+      "name": "CameraContext",
+      "properties": {
+        "Priority": 100
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "ButtonA"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "KeyCode": "Space"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "AbilityAction1"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "DPadRight"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "KeyCode": "G"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "AbilityAction10"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "DPadDown"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "KeyCode": "V"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "AbilityAction11"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "ButtonL1"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "KeyCode": "LeftShift"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "AbilityAction2"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "ButtonB"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "KeyCode": "LeftControl"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "AbilityAction3"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "ButtonX"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "KeyCode": "E"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "AbilityAction4"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "ButtonR2"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "KeyCode": "MouseLeftButton"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "AbilityAction5"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "ButtonY"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "KeyCode": "Q"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "AbilityAction6"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "ButtonR1"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "KeyCode": "X"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "AbilityAction7"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "ButtonL2"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "KeyCode": "C"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "AbilityAction8"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "DPadLeft"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "KeyCode": "F"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "AbilityAction9"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "MouseBinding",
+              "properties": {
+                "KeyCode": "MouseRightButton"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding",
+              "properties": {
+                "KeyCode": "TouchPosition"
+              }
+            }
+          ],
+          "className": "InputAction",
+          "name": "ClickToMoveAction",
+          "properties": {
+            "Enabled": false
+          }
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "MouseBinding",
+              "properties": {
+                "KeyCode": "MousePosition"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding",
+              "properties": {
+                "KeyCode": "TouchPosition"
+              }
+            }
+          ],
+          "className": "InputAction",
+          "name": "ClickToMovePositionAction",
+          "properties": {
+            "Type": "ViewportPosition"
+          }
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "ClickToMoveScriptableBinding",
+              "properties": {
+                "Type": "Scriptable"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "ButtonA"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "KeyCode": "Space"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "JumpAction"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "ClassicThumbstickScriptableBinding",
+              "properties": {
+                "Type": "Scriptable"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "ClickToMoveScriptableBinding",
+              "properties": {
+                "Type": "Scriptable"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "DynamicThumbstickScriptableBinding",
+              "properties": {
+                "Type": "Scriptable"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "KeyCode": "Thumbstick1"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardPrimaryBinding",
+              "properties": {
+                "Down": "S",
+                "Left": "A",
+                "Right": "D",
+                "Up": "W"
+              }
+            },
+            {
+              "className": "InputBinding",
+              "name": "KeyboardSecondaryBinding",
+              "properties": {
+                "Down": "Down",
+                "Up": "Up"
+              }
+            }
+          ],
+          "className": "InputAction",
+          "name": "MoveAction",
+          "properties": {
+            "Type": "Direction2D"
+          }
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "OverflowAction1"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "OverflowAction2"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "TouchBinding"
+            }
+          ],
+          "className": "InputAction",
+          "name": "OverflowAction3"
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "RotationScriptableBinding",
+              "properties": {
+                "Type": "Scriptable"
+              }
+            }
+          ],
+          "className": "InputAction",
+          "name": "RotationAction"
+        }
+      ],
+      "className": "InputContext",
+      "name": "CharacterContext",
+      "properties": {
+        "Priority": 150
+      }
+    },
+    {
+      "children": [
+        {
+          "className": "InputAction",
+          "name": "ThumbstickAction",
+          "properties": {
+            "Enabled": false,
+            "Type": "ViewportPosition"
+          }
+        }
+      ],
+      "className": "InputContext",
+      "name": "TransformerContext",
+      "properties": {
+        "Priority": 300,
+        "Sink": true
+      }
+    },
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "KeyboardBinding",
+              "properties": {
+                "Down": "Left",
+                "Up": "Right"
+              }
+            }
+          ],
+          "className": "InputAction",
+          "name": "SteerAction",
+          "properties": {
+            "Type": "Direction1D"
+          }
+        },
+        {
+          "children": [
+            {
+              "className": "InputBinding",
+              "name": "GamepadBinding",
+              "properties": {
+                "Down": "ButtonL2",
+                "Up": "ButtonR2"
+              }
+            }
+          ],
+          "className": "InputAction",
+          "name": "ThrottleAction",
+          "properties": {
+            "Type": "Direction1D"
+          }
+        }
+      ],
+      "className": "InputContext",
+      "name": "VehicleContext",
+      "properties": {
+        "Enabled": false,
+        "Priority": 200,
+        "Sink": true
+      }
+    }
+  ],
+  "className": "Folder"
+}
