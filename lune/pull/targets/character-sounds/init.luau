@@ -59,6 +59,8 @@ local function main()
 			wally.package.description =
 				"Roblox's RbxCharacterSounds script (StarterPlayerScripts), packaged as a ModuleScript."
 			wally.package.repository = PullHelper.REPOSITORY_URL
+			wally.package.exclude = table.clone(PullHelper.PACKAGE_EXCLUDE)
+			wally.package.include = table.clone(PullHelper.PACKAGE_INCLUDE)
 			fs.writeFile("wally.toml", serde.encode("toml", wally, false))
 		end,
 	})

@@ -105,9 +105,22 @@ end
 -- written to `package.repository` in each package's wally.toml
 local REPOSITORY_URL = "https://github.com/UpliftGames/player-module"
 
+-- written to `package.exclude` / `package.include` in each package's wally.toml,
+-- so only these files end up in the published package
+local PACKAGE_EXCLUDE = { "**" }
+local PACKAGE_INCLUDE = {
+	"src",
+	"src/**",
+	"wally.toml",
+	"wally.lock",
+	"default.project.json",
+}
+
 return {
 	pull = pull,
 	REPOSITORY_URL = REPOSITORY_URL,
+	PACKAGE_EXCLUDE = PACKAGE_EXCLUDE,
+	PACKAGE_INCLUDE = PACKAGE_INCLUDE,
 	getGuid = VersionHelper.getGuid,
 	getVersion = VersionHelper.getVersion,
 }

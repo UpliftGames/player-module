@@ -61,6 +61,8 @@ local function main()
 			wally.package.description =
 				"Roblox's legacy PlayerModule (StarterPlayerScripts), patched so the CameraModule returns its API."
 			wally.package.repository = PullHelper.REPOSITORY_URL
+			wally.package.exclude = table.clone(PullHelper.PACKAGE_EXCLUDE)
+			wally.package.include = table.clone(PullHelper.PACKAGE_INCLUDE)
 			fs.writeFile("wally.toml", serde.encode("toml", wally, false))
 		end,
 	})

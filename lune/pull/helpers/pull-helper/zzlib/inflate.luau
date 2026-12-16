@@ -1,3 +1,4 @@
+--!nocheck
 -- cSpell:disable
 -- stylua: ignore start
 
