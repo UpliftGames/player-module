@@ -8,6 +8,8 @@ local Rbxp = require("@root/lune/pull/helpers/Rbxp")
 local RelativePath = require("@root/lune/pull/helpers/RelativePath")
 
 local NAME = "PlayerModule"
+-- the legacy PlayerModule is published as `playermodule`, so this one gets its own wally name
+local PACKAGE_NAME = "playermodule-ias"
 
 local function main()
 	PullHelper.pull({
@@ -61,7 +63,7 @@ local function main()
 			local wally = serde.decode("toml", fs.readFile("wally.toml"))
 			local scope = select(1, unpack(string.split(wally.package.name, "/")))
 			wally.package.version = table.concat(PullHelper.getVersion(), ".", 2)
-			wally.package.name = `{scope}/{NAME:lower()}`
+			wally.package.name = `{scope}/{PACKAGE_NAME}`
 			fs.writeFile("wally.toml", serde.encode("toml", wally, false))
 		end,
 	})

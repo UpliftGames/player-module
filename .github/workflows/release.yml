@@ -12,35 +12,63 @@ on:
 
 jobs:
   release:
+    name: Release (${{ matrix.name }})
     runs-on: ubuntu-latest
 
     permissions:
       contents: write
+
+    strategy:
+      # one package failing shouldn't stop the other from releasing
+      fail-fast: false
+      matrix:
+        include:
+          # upliftgames/playermodule: StarterPlayer.StarterPlayerScripts.PlayerModule
+          - name: legacy
+            target: playermodule-legacy
+            branch: release
+            tag-prefix: ""
+            rbxm: PlayerModule.rbxm
+
+          # upliftgames/playermodule-ias: StarterPlayer.PlayerModule
+          - name: ias
+            target: playermodule-ias
+            branch: release-ias
+            tag-prefix: "ias-"
+            rbxm: PlayerModule-IAS.rbxm
+
+    env:
+      RELEASE_BRANCH: ${{ matrix.branch }}
 
     steps:
       # The lune scripts and toolchain (rokit.toml) live on the branch this workflow runs from.
       - name: Checkout tooling
         uses: actions/checkout@v7
 
-      # Published packages live on the release branch. It's checked out separately so the
+      # Published packages live on their own release branch, checked out into release/ so the
       # tooling never ends up in a release commit or the published wally package.
+      # The branch is created (empty) the first time a package is released.
       - name: Checkout release branch
-        uses: actions/checkout@v7
-        with:
-          ref: release
-          path: release
+        run: |
+          if git ls-remote --exit-code --heads origin "$RELEASE_BRANCH" > /dev/null; then
+            git fetch --depth 1 origin "$RELEASE_BRANCH"
+            git worktree add -B "$RELEASE_BRANCH" release FETCH_HEAD
+          else
+            echo "Branch $RELEASE_BRANCH doesn't exist yet; starting it from scratch."
+            git worktree add --orphan -b "$RELEASE_BRANCH" release
+          fi
 
       - name: Setup rokit
         uses: CompeyDev/setup-rokit@v0.2.1
 
       - name: Pull PlayerModule
-        run: lune run pull playermodule-legacy true
+        run: lune run pull ${{ matrix.target }} true
 
       - name: Copy output into release branch
         run: |
           rm -rf release/src
           cp -r src release/src
-          cp wally.toml default.project.json release/
+          cp wally.toml default.project.json README.md release/
 
       # Only release when the scripts themselves change, unless forced. VersionInfo.json changes
       # with every Roblox version, even when the PlayerModule is identical, so it's ignored here.
@@ -48,6 +76,7 @@ jobs:
         id: changes
         env:
           FORCE: ${{ inputs.force }}
+          TAG_PREFIX: ${{ matrix.tag-prefix }}
         run: |
           if [ "$FORCE" = "true" ]; then
             echo "Release forced."
@@ -57,30 +86,47 @@ jobs:
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
-          echo "version=$(jq -r .version src/VersionInfo.json)" >> "$GITHUB_OUTPUT"
+          version="$(jq -r .version src/VersionInfo.json)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG_PREFIX}${version}" >> "$GITHUB_OUTPUT"
 
-      - name: Build release.rbxm
+      - name: Build ${{ matrix.rbxm }}
         if: steps.changes.outputs.changed == 'true'
-        run: rojo build release/default.project.json --output release.rbxm
+        run: rojo build release/default.project.json --output "${{ matrix.rbxm }}"
 
-      - name: Git Auto Commit
+      - name: Commit and tag
         if: steps.changes.outputs.changed == 'true'
-        uses: stefanzweifel/git-auto-commit-action@v7
-        with:
-          repository: release
-          branch: release
-          commit_message: (${{ steps.changes.outputs.version }})
-          tag_name: ${{ steps.changes.outputs.version }}
-          tagging_message: ${{ steps.changes.outputs.version }}
+        working-directory: release
+        env:
+          VERSION: ${{ steps.changes.outputs.version }}
+          TAG: ${{ steps.changes.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+          # a forced run may have nothing new to commit
+          if ! git diff --cached --quiet; then
+            git commit -m "($VERSION)"
+          fi
+
+          # a forced run of an already released version reuses its tag
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "Tag $TAG already exists."
+            git push origin "HEAD:refs/heads/$RELEASE_BRANCH"
+          else
+            git tag -a "$TAG" -m "$TAG"
+            git push origin "HEAD:refs/heads/$RELEASE_BRANCH" "refs/tags/$TAG"
+          fi
 
       - name: Create release
         if: steps.changes.outputs.changed == 'true'
         uses: softprops/action-gh-release@v3
         with:
-          files: release.rbxm
-          tag_name: ${{ steps.changes.outputs.version }}
-          # if a forced run had nothing to commit, create the tag on the release branch (not main)
-          target_commitish: release
+          files: ${{ matrix.rbxm }}
+          tag_name: ${{ steps.changes.outputs.tag }}
+          # the newest legacy release stays marked as "latest"
+          make_latest: ${{ matrix.name == 'legacy' }}
 
       - name: Wally login
         if: steps.changes.outputs.changed == 'true'
