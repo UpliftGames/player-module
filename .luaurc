@@ -1,0 +1,7 @@
+{
+  "languageMode": "strict",
+  "aliases": {
+    "root": ".",
+    "lune": "~/.lune/.typedefs/0.11.2/"
+  }
+}

@@ -1,77 +1,146 @@
 name: Release
 
-on: 
+on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Release even if the packages haven't changed"
+        type: boolean
+        default: false
   schedule:
-    - cron:  '0 */12 * * *'
-
-env:
-  OWNER: UpliftGames
-  REPO: pull-player-scripts
+    - cron: '0 */12 * * *'
 
 jobs:
-  windows:
-    runs-on: windows-latest
+  release:
+    name: Release (${{ matrix.name }})
+    runs-on: ubuntu-latest
 
     permissions:
       contents: write
 
+    strategy:
+      # one package failing shouldn't stop the other from releasing
+      fail-fast: false
+      matrix:
+        include:
+          # upliftgames/playermodule: StarterPlayer.StarterPlayerScripts.PlayerModule
+          - name: legacy
+            target: playermodule-legacy
+            branch: release
+            tag-prefix: ""
+            rbxm: PlayerModule.rbxm
+
+          # upliftgames/playermodule-ias: StarterPlayer.PlayerModule
+          - name: ias
+            target: playermodule-ias
+            branch: release-ias
+            tag-prefix: "ias-"
+            rbxm: PlayerModule-IAS.rbxm
+
+          # upliftgames/rbxcharactersounds: StarterPlayer.StarterPlayerScripts.RbxCharacterSounds
+          # (previously published from UpliftGames/rbx-character-sounds)
+          - name: character-sounds
+            target: character-sounds
+            branch: release-character-sounds
+            tag-prefix: "character-sounds-"
+            rbxm: RbxCharacterSounds.rbxm
+
+    env:
+      RELEASE_BRANCH: ${{ matrix.branch }}
+
     steps:
-      - uses: actions/checkout@v3
-        with:
-          ref: release
+      # The lune scripts and toolchain (rokit.toml) live on the branch this workflow runs from.
+      - name: Checkout tooling
+        uses: actions/checkout@v7
 
-      - uses: ok-nick/setup-aftman@v0.3.0
-
-      - uses: robinraju/release-downloader@v1.7
-        id: download_release
-        with: 
-          repository: ${{ env.OWNER }}/${{ env.REPO }}
-          out-file-path: "tool"
-          fileName: "release.zip"
-          latest: true
-      
-      - name: Unzip release
-        run: 7z x tool/release.zip -otool
-
-      - name: Run CLI tool
-        shell: cmd
+      # Published packages live on their own release branch, checked out into release/ so the
+      # tooling never ends up in a release commit or the published wally package.
+      # The branch is created (empty) the first time a package is released.
+      - name: Checkout release branch
         run: |
-          python tool playermodule playermodule upliftgames --package
-          rmdir "tool" /s /q
+          if git ls-remote --exit-code --heads origin "$RELEASE_BRANCH" > /dev/null; then
+            git fetch --depth 1 origin "$RELEASE_BRANCH"
+            git worktree add -B "$RELEASE_BRANCH" release FETCH_HEAD
+          else
+            echo "Branch $RELEASE_BRANCH doesn't exist yet; starting it from scratch."
+            git worktree add --orphan -b "$RELEASE_BRANCH" release
+          fi
 
-      - name: Build release.rbxm
-        run: rojo build --output release.rbxm
-      
-      - name: Verify Changed files
-        uses: tj-actions/verify-changed-files@v20.0.1
-        id: verify-changed-files
-        with:
-          files: src/PlayerModuleUnpatched
-      
-      - name: Git Auto Commit
-        if: steps.verify-changed-files.outputs.files_changed == 'true'
-        uses: stefanzweifel/git-auto-commit-action@v4.16.0
-        with:
-          commit_message: (${{ env.VERSION }})
-          tagging_message: ${{ env.VERSION }}
-          create_branch: true
-          branch: release
-      
+      - name: Setup rokit
+        uses: CompeyDev/setup-rokit@v0.2.1
+
+      - name: Pull PlayerModule
+        run: lune run pull ${{ matrix.target }} true
+
+      - name: Copy output into release branch
+        run: |
+          rm -rf release/src
+          cp -r src release/src
+          cp wally.toml default.project.json README.md release/
+
+      # Only release when the scripts themselves change, unless forced. VersionInfo.json changes
+      # with every Roblox version, even when the PlayerModule is identical, so it's ignored here.
+      - name: Check for changes
+        id: changes
+        env:
+          FORCE: ${{ inputs.force }}
+          TAG_PREFIX: ${{ matrix.tag-prefix }}
+        run: |
+          if [ "$FORCE" = "true" ]; then
+            echo "Release forced."
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          elif [ -n "$(git -C release status --porcelain -- src ':(exclude)src/VersionInfo.json')" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+          version="$(jq -r .version src/VersionInfo.json)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG_PREFIX}${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Build ${{ matrix.rbxm }}
+        if: steps.changes.outputs.changed == 'true'
+        run: rojo build release/default.project.json --output "${{ matrix.rbxm }}"
+
+      - name: Commit and tag
+        if: steps.changes.outputs.changed == 'true'
+        working-directory: release
+        env:
+          VERSION: ${{ steps.changes.outputs.version }}
+          TAG: ${{ steps.changes.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+          # a forced run may have nothing new to commit
+          if ! git diff --cached --quiet; then
+            git commit -m "($VERSION)"
+          fi
+
+          # a forced run of an already released version reuses its tag
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "Tag $TAG already exists."
+            git push origin "HEAD:refs/heads/$RELEASE_BRANCH"
+          else
+            git tag -a "$TAG" -m "$TAG"
+            git push origin "HEAD:refs/heads/$RELEASE_BRANCH" "refs/tags/$TAG"
+          fi
+
       - name: Create release
-        if: steps.verify-changed-files.outputs.files_changed == 'true'
-        uses: softprops/action-gh-release@v0.1.15
+        if: steps.changes.outputs.changed == 'true'
+        uses: softprops/action-gh-release@v3
         with:
-          files: release.rbxm
-          tag_name: ${{ env.VERSION }}
-      
+          files: ${{ matrix.rbxm }}
+          tag_name: ${{ steps.changes.outputs.tag }}
+          # the newest legacy release stays marked as "latest"
+          make_latest: ${{ matrix.name == 'legacy' }}
+
       - name: Wally login
-        if: steps.verify-changed-files.outputs.files_changed == 'true'
-        shell: pwsh
-        run: wally login --token ${{ secrets.WALLY_PUBLIC_PUBLISH_TOKEN }}
-          
+        if: steps.changes.outputs.changed == 'true'
+        run: wally login --token "${{ secrets.WALLY_PUBLIC_PUBLISH_TOKEN }}"
+
       - name: Wally publish
-        if: steps.verify-changed-files.outputs.files_changed == 'true'
-        run: wally publish
+        if: steps.changes.outputs.changed == 'true'
+        run: wally publish --project-path release
         timeout-minutes: 5
-        

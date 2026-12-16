@@ -1,0 +1,12 @@
+{
+	"name": "PlayerModule",
+	"tree": {
+		"$className": "DataModel",
+		"ReplicatedStorage": {
+			"$className": "ReplicatedStorage",
+			"PlayerModule": {
+				"$path": "src"
+			}
+		}
+	}
+}
