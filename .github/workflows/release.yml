@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: "Release even if the PlayerModule hasn't changed"
+        description: "Release even if the packages haven't changed"
         type: boolean
         default: false
   schedule:
@@ -36,6 +36,14 @@ jobs:
             branch: release-ias
             tag-prefix: "ias-"
             rbxm: PlayerModule-IAS.rbxm
+
+          # upliftgames/rbxcharactersounds: StarterPlayer.StarterPlayerScripts.RbxCharacterSounds
+          # (previously published from UpliftGames/rbx-character-sounds)
+          - name: character-sounds
+            target: character-sounds
+            branch: release-character-sounds
+            tag-prefix: "character-sounds-"
+            rbxm: RbxCharacterSounds.rbxm
 
     env:
       RELEASE_BRANCH: ${{ matrix.branch }}
